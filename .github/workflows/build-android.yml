@@ -3,12 +3,13 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
     runs-on: ubuntu-22.04
     timeout-minutes: 90
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -34,7 +35,9 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
-        run: buildozer -v android debug
+        run: |
+          export P4A_PYTHON_VERSION=3.11.5
+          buildozer -v android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
