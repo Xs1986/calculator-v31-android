@@ -37,7 +37,6 @@ jobs:
 
       - name: Build debug APK
         run: |
-          buildozer android clean
           buildozer -v android debug
 
       - name: Upload APK artifact
