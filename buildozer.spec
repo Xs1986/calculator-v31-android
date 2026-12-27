@@ -5,7 +5,7 @@ package.domain = com.xs1986
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json,txt
 version = 3.1.0
-requirements = python3==3.13.2,kivy
+requirements = python3==3.14.2,kivy
 orientation = portrait
 fullscreen = 0
 android.permissions =
